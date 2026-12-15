@@ -177,9 +177,9 @@ RELEVANT EXAMPLES:
         return self._strip_code_fences(raw_output)
 
     def _explain_results(self, question: str, sql: str, df: pd.DataFrame) -> str:
-        preview = df.head(20).to_markdown(index=False) if not df.empty else "No rows returned."
+        preview = df.head(20).to_string(index=False) if not df.empty else "No rows returned."
         prompt = f"""Explain the following SQL query result in clear, concise plain English for a business stakeholder.
-Do not mention SQL syntax unless clarifying a filter (like completed orders). Keep it direct and insight-focused.
+Do not mention SQL syntax unless clarifying a filter. Keep it direct and insight-focused.
 
 Business Question: {question}
 SQL Used: {sql}
@@ -194,7 +194,7 @@ Result Data ({len(df)} total rows):
             reasoning_effort=self.reasoning_effort
         )
         return (response.choices[0].message.content or "").strip()
-
+    
     def ask(self, question: str) -> dict:
         context = self.rag.retrieve_context(question)
         error_history = []
@@ -214,15 +214,6 @@ Result Data ({len(df)} total rows):
 
             try:
                 df = execute_readonly_query(sql_or_msg)
-                explanation = self._explain_results(question, sql_or_msg, df)
-                return {
-                    "status": "success",
-                    "answer": explanation,
-                    "sql": sql_or_msg,
-                    "data": df,
-                    "retrieved_tables": context["table_names"],
-                    "attempts": attempt
-                }
             except SecurityViolationError as sec_err:
                 return {
                     "status": "blocked",
@@ -234,6 +225,17 @@ Result Data ({len(df)} total rows):
                 }
             except Exception as db_err:
                 error_history.append({"sql": sql_or_msg, "error": str(db_err)})
+                continue
+
+            explanation = self._explain_results(question, sql_or_msg, df)
+            return {
+                "status": "success",
+                "answer": explanation,
+                "sql": sql_or_msg,
+                "data": df,
+                "retrieved_tables": context["table_names"],
+                "attempts": attempt
+            }
 
         return {
             "status": "error",

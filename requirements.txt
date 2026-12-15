@@ -1,0 +1,7 @@
+streamlit
+sqlalchemy
+chromadb
+openai
+sqlglot
+pandas
+python-dotenv

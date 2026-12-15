@@ -1,0 +1,6 @@
+# No base/background set, so Streamlit follows Light / Dark / System as before.
+[theme]
+primaryColor = "#4C7DF0"
+
+[client]
+toolbarMode = "minimal"

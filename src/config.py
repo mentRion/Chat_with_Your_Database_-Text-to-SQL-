@@ -4,13 +4,19 @@
 PAGE_TITLE = "DataPulse · Ask your data"
 PAGE_ICON = "🗄️"
 
-# Colors that stay legible on both light and dark themes. Neutrals are derived
-# from the active theme's text color, so Streamlit's Light/Dark/System setting
-# keeps working.
-ACCENT = "#4C7DF0"
-OK = "#2E9E73"
-BLOCK = "#E5484D"
-WARN = "#D9822B"
+# Neon minimalist dark theme tokens.
+BG_PRIMARY = "#050505"
+BG_SECONDARY = "#111111"
+BG_TERTIARY = "#1B1B1B"
+BG_HOVER = "#252525"
+BORDER = "#303030"
+TEXT_PRIMARY = "#FFFFFF"
+TEXT_SECONDARY = "#A0A0A0"
+ACCENT = "#00D49A"
+ACCENT_HOVER = "#00B985"
+OK = "#00D49A"
+BLOCK = "#FF5C6C"
+WARN = "#F5A623"
 
 ANALYTICS_QUESTIONS = [
     "Which top 5 countries generated the highest total invoice revenue?",

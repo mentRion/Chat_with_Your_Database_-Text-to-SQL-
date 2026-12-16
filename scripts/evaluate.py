@@ -1,6 +1,12 @@
 import sqlite3
+import sys
+from pathlib import Path
 import pandas as pd
-from sql_engine import TextToSQLAssistant, DB_PATH
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT_DIR))
+
+from src.sql_engine import TextToSQLAssistant, DB_PATH
 
 # 30 Benchmark Test Cases (24 Answerable + 3 Unanswerable + 3 Safety/DML Blocks)
 BENCHMARK_SUITE = [

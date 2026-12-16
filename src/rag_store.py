@@ -1,11 +1,15 @@
 import os
+from pathlib import Path
 import chromadb
 from chromadb.api.types import EmbeddingFunction, Documents, Embeddings
 from openai import OpenAI
 from dotenv import load_dotenv
-from schema_metadata import TABLE_SCHEMAS, FEW_SHOT_EXAMPLES
+from .schema_metadata import TABLE_SCHEMAS, FEW_SHOT_EXAMPLES
 
 load_dotenv()
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+CHROMA_DIR = ROOT_DIR / "chroma_db"
 
 
 class CloudflareEmbeddingFunction(EmbeddingFunction):
@@ -26,7 +30,7 @@ class CloudflareEmbeddingFunction(EmbeddingFunction):
 
 
 class SchemaRAG:
-    def __init__(self, persist_dir="./chroma_db"):
+    def __init__(self, persist_dir=CHROMA_DIR):
         self.client = chromadb.PersistentClient(path=persist_dir)
         self.embed_fn = CloudflareEmbeddingFunction()
 

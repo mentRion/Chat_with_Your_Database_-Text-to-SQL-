@@ -1,8 +1,10 @@
 import sqlite3
 import random
 from datetime import datetime, timedelta
+from pathlib import Path
 
-DB_PATH = "retail.db"
+DB_PATH = Path(__file__).resolve().parent.parent / "data" / "retail.db"
+DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 def create_database():
     conn = sqlite3.connect(DB_PATH)

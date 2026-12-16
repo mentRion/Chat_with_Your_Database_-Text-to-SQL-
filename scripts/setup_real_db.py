@@ -3,7 +3,8 @@ import sqlite3
 from pathlib import Path
 
 CHINOOK_URL = "https://raw.githubusercontent.com/lerocha/chinook-database/master/ChinookDatabase/DataSources/Chinook_Sqlite.sqlite"
-DB_PATH = Path(__file__).resolve().parent / "retail.db"
+DB_PATH = Path(__file__).resolve().parent.parent / "data" / "retail.db"
+DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 
 def download_chinook():

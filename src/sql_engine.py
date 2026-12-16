@@ -8,12 +8,12 @@ from sqlglot import exp
 from sqlalchemy import create_engine, event
 from openai import OpenAI
 from dotenv import load_dotenv
-from rag_store import SchemaRAG
+from .rag_store import SchemaRAG
 
 load_dotenv()
 
-BASE_DIR = Path(__file__).resolve().parent
-DB_PATH = BASE_DIR / "retail.db"
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DB_PATH = ROOT_DIR / "data" / "retail.db"
 MAX_RETRIES = 3
 ROW_LIMIT = 500
 QUERY_TIMEOUT_SEC = 5.0
@@ -70,7 +70,7 @@ def execute_readonly_query(sql: str, db_path: Path = DB_PATH) -> pd.DataFrame:
     db_file = Path(db_path).resolve()
     if not db_file.exists():
         raise FileNotFoundError(
-            f"Database file not found at {db_file}. Run 'python setup_db.py' first."
+            f"Database file not found at {db_file}. Run 'python scripts/setup_db.py' first."
         )
 
     validated_sql = validate_read_only_sql(sql)
